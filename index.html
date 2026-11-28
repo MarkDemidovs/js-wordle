@@ -4,13 +4,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Wordle</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <input type="text" class="tester-input" maxlength="5" placeholder="only letters allowed here" />
-
+    <main>
+        <h1>Wordle</h1>
+        <div class="game-board" role="grid" aria-label="Wordle game board">
+            <div class="board-row" role="row" aria-label="Row 1">
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+            </div>
+            <div class="board-row" role="row" aria-label="Row 2">
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+            </div>
+            <div class="board-row" role="row" aria-label="Row 3">
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+            </div>
+            <div class="board-row" role="row" aria-label="Row 4">
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+            </div>
+            <div class="board-row" role="row" aria-label="Row 5">
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+            </div>
+            <div class="board-row" role="row" aria-label="Row 6">
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+                <div class="tile" role="gridcell" aria-label="Empty tile"></div>
+            </div>
+        </div>
+        <input type="text" class="tester-input" maxlength="5" placeholder="only letters allowed here" />
+    </main>
     <script src="script.js"></script>
 </body>
 
