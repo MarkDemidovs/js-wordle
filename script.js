@@ -1,14 +1,18 @@
 
 let words = [];
 
-const lengthCheck = (array) => {
-  if (array.length > 6) {
-    const element = array.pop();
-    return "element " + element + " cannot be added, the word count is above 6."
-  } 
-  return array
+const guessRowCheck = (array) => {
+  if (array.length >= 6) {
+    return "A guess cannot be added; the maximum is 6 guesses.";
+  }
+  return true;
 }
 
+const wordCheck = (word) => {
+  const characters = word.split('')
+  
+  console.log(characters)
+}
 document
   .querySelector(".tester-input")
   .addEventListener("input", function (event) {
@@ -19,6 +23,12 @@ document.querySelector("form").addEventListener("submit", function (event) {
   event.preventDefault();
   const input = document.querySelector(".tester-input").value;
   if (!input) return;
+
+  const checker = guessRowCheck(words);
+  if (checker !== true) {
+    console.log(checker);
+    return;
+  }
 
   words.push(input);
   document.querySelector(".tester-input").value = "";
@@ -31,8 +41,9 @@ document.querySelector("form").addEventListener("submit", function (event) {
   for (let i = 0; i < input.length; i++) {
     tiles[i].textContent = input[i];
   }
+
   // something for debugging
-  console.log(lengthCheck(words));
+  console.log(checker);
   console.log(`guess: ${rowOfGuess}`)
 })
 
