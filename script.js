@@ -23,5 +23,16 @@ document.querySelector("form").addEventListener("submit", function (event) {
   words.push(input);
   document.querySelector(".tester-input").value = "";
   
+  const rowOfGuess = words.length - 1;
+  const rows = document.querySelectorAll(".board-row")
+  const row = rows[rowOfGuess];
+  const tiles = row.querySelectorAll(".tile");
+
+  for (let i = 0; i < input.length; i++) {
+    tiles[i].textContent = input[i];
+  }
+  // something for debugging
   console.log(lengthCheck(words));
+  console.log(`guess: ${rowOfGuess}`)
 })
+
