@@ -32,3 +32,6 @@ main {
     justify-content: center;
     text-transform: uppercase;
 }
+.tester-input {
+    margin-top: 5vh;
+}
