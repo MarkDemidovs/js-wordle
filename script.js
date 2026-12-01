@@ -79,11 +79,16 @@ document.querySelector("form").addEventListener("submit", function (event) {
 
     if (!results[i]) {
       tiles[i].classList.add("absent");
+    } else if (input[i].toLowerCase() === correctWord[i].toLowerCase()) {
+      tiles[i].classList.add("correct");
+    } else {
+      tiles[i].classList.add("present");
     }
   }
 
   // something for debugging
   console.log(checker);
   console.log(`guess: ${rowOfGuess}`)
+  console.log(correctWord)
 })
 
