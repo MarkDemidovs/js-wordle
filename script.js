@@ -20,11 +20,13 @@ const guessRowCheck = (array) => {
   return true;
 }
 
+// this one is going to check if the word is right or has some correct letters
 const wordCheck = (word) => {
   const characters = word.split('')
   
   console.log(characters)
 }
+
 document
   .querySelector(".tester-input")
   .addEventListener("input", function (event) {
@@ -35,6 +37,10 @@ document.querySelector("form").addEventListener("submit", function (event) {
   event.preventDefault();
   const input = document.querySelector(".tester-input").value;
   if (!input) return;
+  if (input.length !== 5) {
+    console.log("Your guess must be exactly 5 letters long!");
+    return;
+  }
 
   const checker = guessRowCheck(words);
   if (checker !== true) {
@@ -42,6 +48,7 @@ document.querySelector("form").addEventListener("submit", function (event) {
     return;
   }
 
+  
   words.push(input);
   document.querySelector(".tester-input").value = "";
   
