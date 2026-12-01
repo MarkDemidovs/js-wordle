@@ -3,6 +3,7 @@ const WORDLE_POST_API = "https://words.dev-apis.com/validate-word"
 
 let words = [];
 let correctWord;
+let gameOver = false;
 
 async function getCorrectWord() {
   const promise = await fetch(WORDLE_GET_API);
@@ -26,6 +27,13 @@ const guessRowCheck = (array) => {
   return true;
 }
 
+const endGame = (message) => {
+  gameOver = true;
+  document.querySelector(".tester-input").disabled = true;
+  document.querySelector("form button").disabled = true;
+  alert(message);
+}
+
 // this one is going to check if the word is right or has some correct letters
 const wordCheck = (word, answer) => {
   const characters = word.toLowerCase().split('');
@@ -46,6 +54,8 @@ document
 
 document.querySelector("form").addEventListener("submit", function (event) {
   event.preventDefault();
+  if (gameOver) return;
+
   const input = document.querySelector(".tester-input").value;
   if (!input) return;
   if (input.length !== 5) {
@@ -84,6 +94,12 @@ document.querySelector("form").addEventListener("submit", function (event) {
     } else {
       tiles[i].classList.add("present");
     }
+  }
+
+  if (input.toLowerCase() === correctWord.toLowerCase()) {
+    endGame("You won!");
+  } else if (words.length === 6) {
+    endGame(`You lost, the correct word was "${correctWord}".`);
   }
 
   // something for debugging
