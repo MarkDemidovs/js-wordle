@@ -1,6 +1,9 @@
 const WORDLE_GET_API = "https://words.dev-apis.com/word-of-the-day"
 const WORDLE_POST_API = "https://words.dev-apis.com/validate-word"
 
+let words = [];
+let correctWord;
+
 async function getCorrectWord() {
   const promise = await fetch(WORDLE_GET_API);
   const data = await promise.json();
@@ -9,8 +12,11 @@ async function getCorrectWord() {
 
 // learning note:
 // `.then(...)` runs this function after `getCorrectWord()` finishes. The returned word is passed in as `correctWord`.
-getCorrectWord().then((correctWord) => console.log(correctWord));
-let words = [];
+getCorrectWord().then((word) => {
+  correctWord = word;
+
+});
+
 
 
 const guessRowCheck = (array) => {
