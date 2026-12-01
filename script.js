@@ -5,6 +5,20 @@ let words = [];
 let correctWord;
 let gameOver = false;
 
+async function checkIfValid(word) {
+  const response = await fetch(WORDLE_POST_API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ word }),
+  })
+
+  if (!response.ok) {
+    throw new Error(`Word validation failed: ${response.status}`);
+  }
+
+  const data = await response.json();
+  return data.validWord;
+}
 async function getCorrectWord() {
   const promise = await fetch(WORDLE_GET_API);
   const data = await promise.json();
@@ -52,7 +66,7 @@ document
     event.currentTarget.value = event.currentTarget.value.replace(/[^a-z]/gi, "");
   });
 
-document.querySelector("form").addEventListener("submit", function (event) {
+document.querySelector("form").addEventListener("submit", async function (event) {
   event.preventDefault();
   if (gameOver) return;
 
@@ -63,7 +77,15 @@ document.querySelector("form").addEventListener("submit", function (event) {
     return;
   }
 
+  const valid = await checkIfValid(input);
+
+  if (!valid) {
+    alert("Please enter a valid word.");
+    return;
+  }
+
   const checker = guessRowCheck(words);
+
   if (checker !== true) {
     console.log(checker);
     return;
