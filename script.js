@@ -27,10 +27,15 @@ const guessRowCheck = (array) => {
 }
 
 // this one is going to check if the word is right or has some correct letters
-const wordCheck = (word) => {
-  const characters = word.split('')
-  
-  console.log(characters)
+const wordCheck = (word, answer) => {
+  const characters = word.toLowerCase().split('');
+  const results = [];
+
+  for (const character of characters) {
+    results.push(answer.toLowerCase().includes(character));
+  }
+
+  return results;
 }
 
 document
@@ -54,6 +59,12 @@ document.querySelector("form").addEventListener("submit", function (event) {
     return;
   }
 
+  if (!correctWord) {
+    console.log("The answer is still loading. Please try again.");
+    return;
+  }
+
+  const results = wordCheck(input, correctWord);
   
   words.push(input);
   document.querySelector(".tester-input").value = "";
@@ -65,6 +76,10 @@ document.querySelector("form").addEventListener("submit", function (event) {
 
   for (let i = 0; i < input.length; i++) {
     tiles[i].textContent = input[i];
+
+    if (!results[i]) {
+      tiles[i].classList.add("absent");
+    }
   }
 
   // something for debugging
